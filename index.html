@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mendaki Bersama Zikrayyy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#1faa59;
+  --accent:#6bffb1;
+  --dark:#0b1d16;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Poppins,Arial,sans-serif;
+  background:radial-gradient(circle at top,#133f2c,#06130d);
+  color:#eafff5;
+}
+
+.hidden{display:none}
+
+/* ===== HERO LOGIN ===== */
+.hero{
+  min-height:100vh;
+  background:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover no-repeat;
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+
+.hero::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.6),#06130d);
+  pointer-events:none;
+}
+
+.hero-content{
+  position:relative;
+  z-index:3;
+  padding:40px;
+}
+
+.hero h1{font-size:46px;margin-bottom:10px}
+
+/* ===== LAYOUT ===== */
+section{
+  max-width:1200px;
+  margin:auto;
+  padding:50px 20px;
+  position:relative;
+  z-index:2;
+}
+
+h2{color:var(--accent);margin-bottom:20px}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:linear-gradient(180deg,#153a2b,#0e241c);
+  border-radius:22px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-8px);
+}
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+.content{padding:20px}
+
+.badge{
+  display:inline-block;
+  padding:4px 12px;
+  background:var(--green);
+  color:#062;
+  border-radius:20px;
+  font-size:12px;
+  margin-bottom:10px;
+}
+
+/* ===== FORM ===== */
+input{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  margin:12px 0;
+  background:#eafff5;
+}
+
+button{
+  background:linear-gradient(135deg,var(--green),var(--accent));
+  border:none;
+  padding:14px 36px;
+  border-radius:30px;
+  font-weight:700;
+  cursor:pointer;
+  color:#062;
+  font-size:15px;
+  pointer-events:auto;
+  position:relative;
+  z-index:5;
+}
+
+/* ===== PAYMENT ===== */
+.pay-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;
+}
+
+.pay{
+  background:#0f2a20;
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+  cursor:pointer;
+  transition:.3s;
+  border:2px solid transparent;
+}
+
+.pay:hover{
+  background:#1faa59;
+  color:#062;
+}
+
+.pay.active{
+  background:linear-gradient(135deg,#1faa59,#6bffb1);
+  color:#062;
+  font-weight:700;
+  border-color:#6bffb1;
+}
+
+/* ===== TABLE ===== */
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{padding:14px;border-bottom:1px solid #1faa59}
+th{color:var(--accent);text-align:left}
+
+footer{
+  text-align:center;
+  padding:30px;
+  background:#040c09;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<section id="loginSection" class="hero">
+  <div class="hero-content">
+    <h1>Mendaki Bersama Zikrayyy</h1>
+    <p>Porter gunung profesional • Aman • Terpercaya</p>
+
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Mulai Pendakian</button>
+  </div>
+</section>
+
+<!-- GUNUNG -->
+<section id="mountainSection" class="hidden">
+  <h2>Pilih Gunung Indonesia</h2>
+
+  <div class="step">
+    <div>Login</div>
+    <div>Gunung</div>
+    <div>Porter</div>
+    <div>Pembayaran</div>
+  </div>
+
+  <!-- 🤖 AI REKOMENDASI GUNUNG -->
+  <div class="card" style="margin:30px 0">
+    <div class="content">
+      <h3>🤖 Rekomendasi Gunung (AI)</h3>
+      <p style="opacity:.8">Isi preferensi kamu, biar AI yang milihin</p>
+
+      <select id="exp">
+        <option value="">Pengalaman Mendaki</option>
+        <option value="pemula">Pemula</option>
+        <option value="menengah">Menengah</option>
+        <option value="pro">Berpengalaman</option>
+      </select>
+
+      <select id="goal">
+        <option value="">Tujuan Pendakian</option>
+        <option value="santai">Santai / Healing</option>
+        <option value="foto">Foto / View</option>
+        <option value="tantangan">Tantangan</option>
+      </select>
+
+      <select id="time">
+        <option value="">Durasi</option>
+        <option value="pendek">1 Hari</option>
+        <option value="sedang">2 Hari</option>
+        <option value="panjang">3+ Hari</option>
+      </select>
+
+      <button onclick="recommendMountain()">Rekomendasikan</button>
+
+      <p id="aiResult" style="margin-top:15px;font-weight:600"></p>
+    </div>
+  </div>
+
+  <!-- GRID GUNUNG -->
+  <div class="grid">
+
+    <!-- JAWA BARAT -->
+    <div class="card" onclick="selectMountain('Gede Pangrango')">
+      <img src="gede.webp" alt="Gunung Gede Pangrango">
+      <div class="content">
+        <span class="badge">Jawa Barat</span>
+        <h3>Gede Pangrango</h3>
+        <p>Taman Nasional ikonik Jawa Barat</p>
+      </div>
+    </div>
+
+
+    <div class="card" onclick="selectMountain('Papandayan')">
+      <img src="papandayan.webp" alt="Gunung Papandayan">
+      <div class="content">
+        <span class="badge">Jawa Barat</span>
+        <h3>Papandayan</h3>
+        <p>Kawah, hutan mati, edelweiss</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="selectMountain('Ciremai')">
+      <img src="ciremai.jpg" alt="Gunung Ciremai">
+      <div class="content">
+        <span class="badge">Jawa Barat</span>
+        <h3>Ciremai</h3>
+        <p>Gunung tertinggi di Jawa Barat</p>
+      </div>
+    </div>
+
+    <!-- JAWA TENGAH -->
+    <div class="card" onclick="selectMountain('Merbabu')">
+      <img src="merbabu.webp" alt="Gunung Merbabu">
+      <div class="content">
+        <span class="badge">Jawa Tengah</span>
+        <h3>Merbabu</h3>
+        <p>Savana luas & jalur ramah</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="selectMountain('Sindoro')">
+      <img src="sindoro.webp" alt="Gunung Sindoro">
+      <div class="content">
+        <span class="badge">Jawa Tengah</span>
+        <h3>Sindoro</h3>
+        <p>Gunung kembar Sumbing</p>
+      </div>
+    </div>
+
+    <!-- JAWA TIMUR -->
+    <div class="card" onclick="selectMountain('Semeru')">
+      <img src="semeru.webp" alt="Gunung Semeru">
+      <div class="content">
+        <span class="badge">Jawa Timur</span>
+        <h3>Semeru</h3>
+        <p>Atap Pulau Jawa</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="selectMountain('Bromo')">
+      <img src="bromo.webp" alt="Gunung Bromo">
+      <div class="content">
+        <span class="badge">Jawa Timur</span>
+        <h3>Bromo</h3>
+        <p>Kawah aktif & lautan pasir</p>
+      </div>
+    </div>
+
+    <!-- KALIMANTAN -->
+    <div class="card" onclick="selectMountain('Bukit Raya')">
+      <img src="bukit%20raya.webp" alt="Bukit Raya">
+      <div class="content">
+        <span class="badge">Kalimantan</span>
+        <h3>Bukit Raya</h3>
+        <p>Puncak tertinggi Kalimantan</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTER -->
+<section id="porterSection" class="hidden">
+  <h2>Pilih Porter Profesional</h2>
+  <p id="mountainText" style="opacity:.8"></p>
+
+  <div class="grid">
+
+    <div class="card" onclick="selectPorter('Andi',350000)">
+      <img src="1.webp">
+      <div class="content">
+        <span class="badge">Summit Pro</span>
+        <h3>Andi</h3>
+        <p>5 tahun • summit attack</p>
+        <b>Rp 350.000 / hari</b>
+      </div>
+    </div>
+
+    <div class="card" onclick="selectPorter('Budi',400000)">
+      <img src="2.jpg">
+      <div class="content">
+        <span class="badge">Extreme</span>
+        <h3>Budi</h3>
+        <p>jalur berat & survival</p>
+        <b>Rp 400.000 / hari</b>
+      </div>
+    </div>
+
+    <div class="card" onclick="selectPorter('Rizal',380000)">
+      <img src="3.webp">
+      <div class="content">
+        <span class="badge">Logistik</span>
+        <h3>Rizal</h3>
+        <p>manajemen carrier</p>
+        <b>Rp 380.000 / hari</b>
+      </div>
+    </div>
+
+    <div class="card" onclick="selectPorter('Fajar',420000)">
+      <img src="4.webp">
+      <div class="content">
+        <span class="badge">Senior</span>
+        <h3>Fajar</h3>
+        <p>10+ gunung Indonesia</p>
+        <b>Rp 420.000 / hari</b>
+      </div>
+    </div>
+
+    <div class="card" onclick="selectPorter('Yoga',390000)">
+      <img src="5.png">
+      <div class="content">
+        <span class="badge">Guide</span>
+        <h3>Yoga</h3>
+        <p>navigasi & safety</p>
+        <b>Rp 390.000 / hari</b>
+      </div>
+    </div>
+
+    <div class="card" onclick="selectPorter('Agus',370000)">
+      <img src="8.webp">
+      <div class="content">
+        <span class="badge">Support</span>
+        <h3>Agus</h3>
+        <p>support tim & tenda</p>
+        <b>Rp 370.000 / hari</b>
+      </div>
+    </div>
+
+    <div class="card" onclick="selectPorter('Ilham',410000)">
+      <img src="7.webp">
+      <div class="content">
+        <span class="badge">Elite</span>
+        <h3>Ilham</h3>
+        <p>fast hike specialist</p>
+        <b>Rp 410.000 / hari</b>
+      </div>
+    </div>
+
+    <div class="card" onclick="selectPorter('Zikri',560000)">
+      <img src="zik.jpeg">
+      <div class="content">
+        <span class="badge">Fast Hike</span>
+        <h3>Zikri</h3>
+        <p>ringkas & cepat</p>
+        <b>Rp 560.000 / hari</b>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PEMBAYARAN -->
+<section id="orderSection" class="hidden">
+  <h2>Pembayaran</h2>
+
+  <input id="customer" placeholder="Nama Pemesan">
+  <input id="dateInput" type="date">
+
+  <div class="pay-grid">
+    <div class="pay" data-pay="Transfer Bank">🏦 Bank</div>
+    <div class="pay" data-pay="QRIS">📱 QRIS</div>
+    <div class="pay" data-pay="E-Wallet">💳 E-Wallet</div>
+  </div>
+
+  <button id="payBtn">Bayar Sekarang</button>
+</section>
+
+<!-- KONFIRMASI -->
+<section id="confirmSection" class="hidden">
+<h2>Konfirmasi</h2>
+<table>
+<tr><th>Nama</th><td id="cName"></td></tr>
+<tr><th>Gunung</th><td id="cMountain"></td></tr>
+<tr><th>Porter</th><td id="cPorter"></td></tr>
+<tr><th>Harga</th><td id="cPrice"></td></tr>
+<tr><th>Pembayaran</th><td id="cPay"></td></tr>
+<tr><th>Tanggal</th><td id="cDate"></td></tr>
+</table>
+</section>
+
+<footer>© 2025 Mendaki Bersama Zikrayyy</footer>
+
+<script>
+let selectedMountain='', selectedPorter='', price=0, pay='';
+
+function login(){
+  if(username.value && password.value){
+    loginSection.classList.add('hidden');
+    mountainSection.classList.remove('hidden');
+  } else alert('Lengkapi login');
+}
+
+function selectMountain(m){
+  selectedMountain = m;
+  mountainSection.classList.add('hidden');
+  porterSection.classList.remove('hidden');
+  mountainText.innerText = 'Gunung tujuan: ' + m;
+}
+
+function selectPorter(p,h){
+  selectedPorter = p;
+  price = h;
+  porterSection.classList.add('hidden');
+  orderSection.classList.remove('hidden');
+}
+
+/* =======================
+   🤖 AI REKOMENDASI GUNUNG
+======================= */
+function recommendMountain(){
+  const exp = document.getElementById('exp').value;
+  const goal = document.getElementById('goal').value;
+  const time = document.getElementById('time').value;
+
+  if(!exp || !goal || !time){
+    aiResult.innerText = 'Lengkapi semua pilihan dulu 👆';
+    return;
+  }
+
+  let mountain = '';
+
+  if(exp === 'pemula'){
+    mountain = goal === 'santai' ? 'Papandayan' : 'Bromo';
+  }
+  else if(exp === 'menengah'){
+    mountain = goal === 'foto' ? 'Merbabu' : 'Sindoro';
+  }
+  else{
+    mountain = goal === 'tantangan' ? 'Semeru' : 'Ciremai';
+  }
+
+  aiResult.innerHTML = `
+    🏔️ Rekomendasi AI: 
+    <span style="color:#6bffb1"><b>${mountain}</b></span><br>
+    Berdasarkan pengalaman & tujuan kamu
+  `;
+
+  // auto lanjut ke pilih porter
+  setTimeout(()=>{
+    selectMountain(mountain);
+  }, 1200);
+}
+
+/* =======================
+   PEMBAYARAN
+======================= */
+document.querySelectorAll('.pay').forEach(item=>{
+  item.onclick = ()=>{
+    document.querySelectorAll('.pay').forEach(p=>p.classList.remove('active'));
+    item.classList.add('active');
+    pay = item.dataset.pay;
+  }
+});
+
+payBtn.onclick = ()=>{
+  if(!customer.value || !dateInput.value || !pay){
+    alert('Lengkapi semua data');
+    return;
+  }
+
+  orderSection.classList.add('hidden');
+  confirmSection.classList.remove('hidden');
+
+  cName.innerText = customer.value;
+  cMountain.innerText = selectedMountain;
+  cPorter.innerText = selectedPorter;
+  cPrice.innerText = 'Rp ' + price.toLocaleString('id-ID');
+  cPay.innerText = pay;
+  cDate.innerText = dateInput.value;
+};
+</script>
+</body>
+</html>
